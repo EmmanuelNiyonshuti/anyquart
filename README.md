@@ -1,8 +1,7 @@
 # AnyQuart
-
-Quart runs on Asyncio and when you want to run it on Trio event loop you use [quart-trio](https://github.com/pgjones/quart-trio) extension.
-
-AnyQuart is [Quart](https://github.com/pallets/quart) running on [AnyIO](https://github.com/agronholm/anyio). It is a fork of Quart 0.20.1.
+This is a fork of [Quart](https://github.com/pallets/quart) 0.20.1 that uses AnyIO instead of asyncio for its asynchronous operations.
+AnyQuart is otherwise largely the same as Quart, with changes mainly to its internal async implementation.
+Quart is built around Python's asyncio and you would normally use the [quart-trio](https://github.com/pgjones/quart-trio) extension, if you want to use Trio with Quart. AnyQuart supports both asyncio and Trio through AnyIO.
 
 [![Tests](https://github.com/EmmanuelNiyonshuti/anyquart/actions/workflows/tests.yaml/badge.svg)](https://github.com/EmmanuelNiyonshuti/anyquart/actions)
 [![PyPI](https://img.shields.io/pypi/v/anyquart.svg)](https://pypi.org/project/anyquart/)
@@ -11,8 +10,7 @@ AnyQuart is [Quart](https://github.com/pallets/quart) running on [AnyIO](https:/
 ![t](https://img.shields.io/badge/status-maintained-yellow.svg)
 
 ## Differences from Quart
-`AnyQuart` and `Quart` are essentially the same thing. The only difference is the name and the internals(Asyncio replaced with AnyIO). This also means the testing setup changes, which is explained in the [Testing](#testing) section below.
-
+Other than the switch to AnyIO, there are also a couple of changes I've made based on personal preference:
 1. Works with both asyncio and Trio code via AnyIO, giving you structured concurrency out of the box.
 2. [aiofiles](https://github.com/Tinche/aiofiles) dropped, AnyIO's file I/O is used instead.
 3. [pytest-asyncio](https://github.com/pytest-dev/pytest-asyncio) replaced by [AnyIO pytest plugin](https://anyio.readthedocs.io/en/stable/testing.html).
