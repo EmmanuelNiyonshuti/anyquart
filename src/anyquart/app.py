@@ -419,7 +419,7 @@ class AnyQuart(App):
         """
         return async_open(self.instance_path / file_path_to_path(path), mode)  # type: ignore
 
-    def create_jinja_environment(self) -> Environment:  # type: ignore
+    def create_jinja_environment(self) -> Environment:  # type: ignore[override]
         """Create and return the jinja environment.
 
         This will create the environment based on the

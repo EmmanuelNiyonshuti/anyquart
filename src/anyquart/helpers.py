@@ -145,7 +145,7 @@ def get_flashed_messages(
     flashes: list[str] = request_ctx.flashes
     if flashes is None:
         flashes = session.pop("_flashes", [])
-        request_ctx.flashes = flashes  # type: ignore[assignment]
+        request_ctx.flashes = flashes
     if category_filter:
         flashes = [flash for flash in flashes if flash[0] in category_filter]
     if not with_categories:
